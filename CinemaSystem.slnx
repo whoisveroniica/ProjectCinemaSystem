@@ -1,9 +1,31 @@
 <Solution>
-  <Project Path="CinemaSystem.DAL/CinemaSystem.DAL.csproj" />
-  <Project Path="CinemaSystem.DTO/CinemaSystem.DTO.csproj" />
-  <Project Path="CinemaSystem.Logic/CinemaSystem.Logic.csproj" />
+  <Project Path="CinemaSystem.DAL/CinemaSystem.DAL.csproj">
+    <BuildDependency Project="CinemaSystem.Model/CinemaSystem.Model.csproj" />
+  </Project>
+  <Project Path="CinemaSystem.DTO/CinemaSystem.DTO.csproj">
+    <BuildDependency Project="CinemaSystem.Model/CinemaSystem.Model.csproj" />
+  </Project>
+  <Project Path="CinemaSystem.Logic/CinemaSystem.Logic.csproj">
+    <BuildDependency Project="CinemaSystem.DAL/CinemaSystem.DAL.csproj" />
+    <BuildDependency Project="CinemaSystem.DTO/CinemaSystem.DTO.csproj" />
+    <BuildDependency Project="CinemaSystem.Model/CinemaSystem.Model.csproj" />
+  </Project>
   <Project Path="CinemaSystem.Model/CinemaSystem.Model.csproj" />
-  <Project Path="CinemaSystem.Tests/CinemaSystem.Tests.csproj" />
-  <Project Path="CinemaSystem.UI.ConsoleApp/CinemaSystem.UI.ConsoleApp.csproj" />
-  <Project Path="CinemaSystem.UI.WPFApp/CinemaSystem.UI.WPFApp.csproj" />
+  <Project Path="CinemaSystem.Tests/CinemaSystem.Tests.csproj">
+    <BuildDependency Project="CinemaSystem.DAL/CinemaSystem.DAL.csproj" />
+    <BuildDependency Project="CinemaSystem.DTO/CinemaSystem.DTO.csproj" />
+    <BuildDependency Project="CinemaSystem.Logic/CinemaSystem.Logic.csproj" />
+    <BuildDependency Project="CinemaSystem.Model/CinemaSystem.Model.csproj" />
+  </Project>
+  <Project Path="CinemaSystem.UI.ConsoleApp/CinemaSystem.UI.ConsoleApp.csproj">
+    <BuildDependency Project="CinemaSystem.DAL/CinemaSystem.DAL.csproj" />
+    <BuildDependency Project="CinemaSystem.DTO/CinemaSystem.DTO.csproj" />
+    <BuildDependency Project="CinemaSystem.Logic/CinemaSystem.Logic.csproj" />
+    <BuildDependency Project="CinemaSystem.Model/CinemaSystem.Model.csproj" />
+  </Project>
+  <Project Path="CinemaSystem.UI.WPFApp/CinemaSystem.UI.WPFApp.csproj">
+    <BuildDependency Project="CinemaSystem.DTO/CinemaSystem.DTO.csproj" />
+    <BuildDependency Project="CinemaSystem.Logic/CinemaSystem.Logic.csproj" />
+    <BuildDependency Project="CinemaSystem.Model/CinemaSystem.Model.csproj" />
+  </Project>
 </Solution>
