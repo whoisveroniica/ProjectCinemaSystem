@@ -4,7 +4,8 @@ using System.Text;
 
 namespace CinemaSystem.Model.Abstractions
 {
-    internal class BaseEntity
+    public abstract class BaseEntity
     {
+        public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
     }
 }
