@@ -4,7 +4,9 @@ using System.Text;
 
 namespace CinemaSystem.Model.Enums
 {
-    internal class SeatType
+    public enum SeatType
     {
+        Standard,
+        Disabled
     }
 }

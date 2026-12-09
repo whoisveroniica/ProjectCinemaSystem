@@ -4,7 +4,14 @@ using System.Text;
 
 namespace CinemaSystem.Model.Enums
 {
-    internal class MovieGenre
+    public enum MovieGenre
     {
+        Horror,
+        Comedy,
+        Fantasy,
+        Romance,
+        Action,
+        SciFi,
+        Drama
     }
 }

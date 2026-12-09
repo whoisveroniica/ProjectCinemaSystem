@@ -4,7 +4,11 @@ using System.Text;
 
 namespace CinemaSystem.Model.Enums
 {
-    internal class BookingStatus
+    public enum BookingStatus
     {
+        Reserved,
+        PaidFor,
+        Cancelled,
+        Expired
     }
 }

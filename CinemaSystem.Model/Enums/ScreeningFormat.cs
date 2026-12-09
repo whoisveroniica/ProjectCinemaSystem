@@ -4,7 +4,9 @@ using System.Text;
 
 namespace CinemaSystem.Model.Enums
 {
-    internal class ScreeningFormat
+    public enum ScreeningFormat
     {
+        TwoD,
+        ThreeD
     }
 }

@@ -4,7 +4,10 @@ using System.Text;
 
 namespace CinemaSystem.Model.Enums
 {
-    internal class AudioLanguageType
+    public enum AudioLanguageType
     {
+        Original,
+        Dubbed,
+        Subbed
     }
 }

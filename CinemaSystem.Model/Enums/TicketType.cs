@@ -4,7 +4,11 @@ using System.Text;
 
 namespace CinemaSystem.Model.Enums
 {
-    internal class TicketType
+    public enum TicketType
     {
+        Standard,
+        Student,
+        Senior,
+        Children
     }
 }
