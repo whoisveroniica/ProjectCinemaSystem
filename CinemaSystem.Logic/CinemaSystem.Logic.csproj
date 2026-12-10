@@ -10,4 +10,10 @@
     <PackageReference Include="NuGet.Frameworks" Version="8.0.1" />
   </ItemGroup>
 
+  <ItemGroup>
+    <ProjectReference Include="..\CinemaSystem.DAL\CinemaSystem.DAL.csproj" />
+    <ProjectReference Include="..\CinemaSystem.DTO\CinemaSystem.DTO.csproj" />
+    <ProjectReference Include="..\CinemaSystem.Model\CinemaSystem.Model.csproj" />
+  </ItemGroup>
+
 </Project>
