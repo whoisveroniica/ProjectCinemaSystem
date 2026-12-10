@@ -1,10 +1,12 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Text;
+using CinemaSystem.Model.Enums;
 
 namespace CinemaSystem.DTO
 {
-    internal class GroupedCinemaScreeningStatsDto
-    {
-    }
+    public sealed record GroupedCinemaScreeningStatsDto(
+    string CinemaName,
+    int ScreeningsCount,
+    decimal AverageBasePrice);
 }
