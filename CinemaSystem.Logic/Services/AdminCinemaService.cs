@@ -1,7 +1,4 @@
-﻿using CinemaSystem.Model.Entities;
-using CinemaSystem.Model.Enums;
-using CinemaSystem.Model.Interfaces;
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Text;
 using CinemaSystem.DAL;

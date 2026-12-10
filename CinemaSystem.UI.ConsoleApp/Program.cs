@@ -1,7 +1,5 @@
-﻿using Microsoft.Extensions.DependencyInjection;
-using System;
+﻿using System;
 using System.Collections.Generic;
-using System.Net.Sockets;
 using System.Text;
 using CinemaSystem.DAL;
 using CinemaSystem.DAL.Repositories;
