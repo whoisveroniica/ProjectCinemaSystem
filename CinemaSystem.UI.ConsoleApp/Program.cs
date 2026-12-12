@@ -27,7 +27,6 @@ services.AddSingleton<DiscountPolicyResolver>();
 
 services.AddScoped<AdminCinemaService>();
 services.AddScoped<UserBookingService>();
-services.AddScoped<CinemaStatisticsService>();
 
 using var provider = services.BuildServiceProvider();
 
@@ -44,7 +43,6 @@ while (true)
     Console.WriteLine("========================================");
     Console.WriteLine("1. Role: ADMIN");
     Console.WriteLine("2. Role: USER");
-    Console.WriteLine("3. Show LINQ Statistics (Simple & Grouped)");
     Console.WriteLine("0. Exit");
     Console.Write("Select option: ");
 
@@ -54,7 +52,6 @@ while (true)
     using var scope = provider.CreateScope();
     var adminService = scope.ServiceProvider.GetRequiredService<AdminCinemaService>();
     var userService = scope.ServiceProvider.GetRequiredService<UserBookingService>();
-    var statsService = scope.ServiceProvider.GetRequiredService<CinemaStatisticsService>();
 
     try
     {
@@ -65,10 +62,6 @@ while (true)
         else if (roleChoice == "2")
         {
             await RunUserMenuAsync(userService);
-        }
-        else if (roleChoice == "3")
-        {
-            await ShowStatisticsAsync(statsService);
         }
     }
     catch (Exception ex)
@@ -264,21 +257,4 @@ static async Task RunUserMenuAsync(UserBookingService user)
                 break;
         }
     }
-}
-
-static async Task ShowStatisticsAsync(CinemaStatisticsService stats)
-{
-    var simple = await stats.GetSimpleStatisticsAsync();
-    Console.WriteLine("\n--- SIMPLE LINQ STATISTICS ---");
-    Console.WriteLine($"Movies: {simple.TotalMovies} | Screenings: {simple.TotalScreenings} | Active bookings: {simple.ActiveBookingsCount} | Avg score: {simple.AverageCriticScore} | Avg price: {simple.AverageScreeningPrice:F2}");
-
-    var byGenre = await stats.GetStatsGroupedByGenreAsync();
-    Console.WriteLine("\n--- GROUPED BY GENRE (LINQ GroupBy) ---");
-    foreach (var g in byGenre)
-        Console.WriteLine($"Genre: {g.Genre} | Screenings: {g.ScreeningsCount} | Active tickets: {g.ActiveTicketsCount} | Revenue: {g.TotalRevenue:F2} PLN");
-
-    var byCinema = await stats.GetStatsGroupedByCinemaAsync();
-    Console.WriteLine("\n--- GROUPED BY CINEMA (LINQ GroupBy) ---");
-    foreach (var c in byCinema)
-        Console.WriteLine($"Cinema: {c.CinemaName} | Screenings: {c.ScreeningsCount} | Avg base price: {c.AverageBasePrice:F2} PLN");
 }

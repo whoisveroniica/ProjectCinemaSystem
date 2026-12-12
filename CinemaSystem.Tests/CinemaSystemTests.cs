@@ -62,18 +62,4 @@ public sealed class CinemaSystemTests
         var availableSeats = await service.GetAvailableSeatsAsync(1);
         Assert.Contains(availableSeats, s => s.SeatId == 1);
     }
-
-    [Fact]
-    public async Task CinemaStatisticsService_ShouldReturnSimpleAndGroupedStats()
-    {
-        await using var context = CreateInMemoryContext();
-        var stats = new CinemaStatisticsService(context);
-
-        var simple = await stats.GetSimpleStatisticsAsync();
-        Assert.Equal(2, simple.TotalMovies);
-        Assert.Equal(2, simple.TotalScreenings);
-
-        var groupedByGenre = await stats.GetStatsGroupedByGenreAsync();
-        Assert.Contains(groupedByGenre, g => g.Genre == MovieGenre.SciFi && g.ScreeningsCount == 2);
-    }
 }
